@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Degree Student CV · full control</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e6e9ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        .cv-container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2.5rem 2.8rem;
+            transition: 0.2s;
+        }
+
+        .cv-field {
+            border: none;
+            border-bottom: 2px dashed #cbd5e1;
+            background: transparent;
+            font-size: 1rem;
+            padding: 0.2rem 0.3rem;
+            width: 100%;
+            font-family: inherit;
+            transition: 0.15s;
+            color: #0f172a;
+        }
+
+        .cv-field:focus {
+            outline: none;
+            border-bottom-color: #3b82f6;
+            background: #f8fafc;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .cv-field::placeholder {
+            color: #94a3b8;
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        /* textarea style - MATCHES INTERNSHIP DESCRIPTION with more height */
+        .cv-textarea {
+            border: none;
+            border-bottom: 2px dashed #cbd5e1;
+            background: transparent;
+            font-size: 1rem;
+            padding: 0.4rem 0.3rem;
+            width: 100%;
+            font-family: inherit;
+            transition: 0.15s;
+            color: #0f172a;
+            resize: vertical;
+            min-height: 4rem;
+            line-height: 1.6;
+            overflow: visible;
+        }
+
+        .cv-textarea:focus {
+            outline: none;
+            border-bottom-color: #3b82f6;
+            background: #f8fafc;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .cv-textarea::placeholder {
+            color: #94a3b8;
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        /* section wrapper: title + content */
+        .section-wrapper {
+            margin: 1.6rem 0 0.8rem 0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.3rem;
+        }
+
+        .section-wrapper .section-title {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin: 0 0 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .section-wrapper .section-content {
+            padding-top: 0.2rem;
+        }
+
+        /* ON SCREEN: title always visible, content hides */
+        .section-wrapper.collapsed .section-content {
+            display: none;
+        }
+
+        /* ON SCREEN: title stays visible */
+        .section-wrapper.collapsed .section-title {
+            display: flex;
+        }
+
+        .section-title i {
+            color: #3b82f6;
+            width: 1.4rem;
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            color: #1e293b;
+        }
+
+        .personal-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            margin-top: 0.3rem;
+        }
+
+        .personal-item {
+            flex: 1 1 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .personal-item label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+
+        /* full name: matches internship description style exactly */
+        .full-name-field {
+            flex: 2 1 360px;
+            min-width: 280px;
+        }
+
+        .full-name-field .cv-textarea {
+            font-size: 1rem;
+            width: 100%;
+            min-height: 4rem;
+            line-height: 1.6;
+            word-break: break-word;
+            white-space: pre-wrap;
+            overflow: visible;
+            padding: 0.4rem 0.3rem;
+            border-bottom: 2px dashed #cbd5e1;
+        }
+
+        .photo-upload-area {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin: 0.2rem 0 0.2rem 0;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            background: #f1f5f9;
+            border: 2px solid #d1d9e6;
+            border-radius: 6px;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .photo-preview[src=""] {
+            opacity: 0.5;
+        }
+
+        .photo-upload-wrapper .file-label {
+            background: #f1f5f9;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            border: 1px solid #d1d9e6;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+        }
+
+        .photo-upload-wrapper .file-label:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem 2rem;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* dynamic lists */
+        .dynamic-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.2rem 0 0 0;
+        }
+
+        .dynamic-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .dynamic-list li .cv-field {
+            flex: 1;
+        }
+
+        .dynamic-list li .remove-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0 4px;
+            transition: 0.1s;
+            opacity: 0.6;
+        }
+
+        .dynamic-list li .remove-btn:hover {
+            color: #dc2626;
+            opacity: 1;
+        }
+
+        .add-btn {
+            background: none;
+            border: 1px dashed #cbd5e1;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0.2rem;
+        }
+
+        .add-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .ref-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+        }
+
+        .ref-row .personal-item {
+            flex: 1 1 200px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2.2rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .btn-primary {
+            background: #1e293b;
+            border: 1px solid #1e293b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0f172a;
+            border-color: #0f172a;
+            box-shadow: 0 8px 18px -8px rgba(30, 41, 59, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .optional-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.2rem 0.9rem 0.2rem 0.7rem;
+            border-radius: 30px;
+            border: 1px solid #d1d9e6;
+            cursor: pointer;
+            transition: 0.1s;
+            user-select: none;
+            margin-left: 10px;
+        }
+
+        .optional-toggle:hover {
+            background: #e2e8f0;
+        }
+
+        .optional-toggle .toggle-status {
+            font-weight: 600;
+            min-width: 36px;
+        }
+
+        .text-muted { color: #64748b; font-size: 0.75rem; }
+
+        @media (max-width: 700px) {
+            .cv-container {
+                padding: 1.5rem 1.2rem;
+            }
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 0.6rem;
+            }
+            .personal-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .photo-upload-area {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .ref-row {
+                flex-direction: column;
+            }
+            .optional-toggle {
+                margin-left: 0;
+                margin-top: 6px;
+            }
+            .full-name-field {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* PRINT: hide entire collapsed section (title + content) */
+        @media print {
+            body {
+                background: white;
+                padding: 0.2in;
+                display: block;
+            }
+            .cv-container {
+                box-shadow: none;
+                padding: 0.2in 0.3in;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .action-bar {
+                display: none !important;
+            }
+            .cv-field {
+                border-bottom: 1px solid #aaa;
+                background: transparent !important;
+                color: black !important;
+            }
+            .cv-field:focus {
+                background: transparent !important;
+            }
+            .cv-textarea {
+                border-bottom: 1px solid #aaa;
+                background: transparent !important;
+                color: black !important;
+                resize: none;
+                overflow: visible !important;
+                min-height: auto !important;
+                height: auto !important;
+                max-height: none !important;
+                white-space: pre-wrap !important;
+                word-break: break-word !important;
+            }
+            .cv-textarea:focus {
+                background: transparent !important;
+            }
+            .photo-preview {
+                border: 1px solid #222;
+            }
+            .section-title i {
+                color: #1e293b;
+            }
+            .file-label {
+                display: none !important;
+            }
+            #photoInput {
+                display: none !important;
+            }
+            .optional-toggle {
+                display: none !important;
+            }
+            .section-wrapper.collapsed {
+                display: none !important;
+            }
+            .remove-btn {
+                display: none !important;
+            }
+            .add-btn {
+                display: none !important;
+            }
+            .full-name-field .cv-textarea {
+                overflow: visible !important;
+                height: auto !important;
+                min-height: 4rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container" id="cvContainer">
+
+    <!-- ========= PERSONAL INFORMATION ========= -->
+    <div class="section-wrapper">
+        <div class="section-title">
+            <i class="fas fa-user-circle"></i> Personal Information
+        </div>
+        <div class="section-content">
+            <div class="photo-upload-area">
+                <img id="photoPreview" class="photo-preview" src="" alt="passport photo" />
+                <div class="photo-upload-wrapper">
+                    <label for="photoInput" class="file-label">
+                        <i class="fas fa-camera"></i> Upload photo (JPG, PNG)
+                    </label>
+                    <input type="file" id="photoInput" accept="image/*" />
+                    <span class="text-muted" style="font-size:0.7rem;">rectangle · passport style</span>
+                </div>
+            </div>
+
+            <div class="personal-row">
+                <div class="personal-item full-name-field">
+                    <label>Full name</label>
+                    <textarea class="cv-textarea" placeholder="e.g. Alexandra Maria Rivera" id="fullName" rows="2"></textarea>
+                </div>
+                <div class="personal-item">
+                    <label>Email</label>
+                    <input class="cv-field" type="email" placeholder="alex@example.com" id="email" />
+                </div>
+                <div class="personal-item">
+                    <label>Phone number</label>
+                    <input class="cv-field" type="tel" placeholder="+1 234 567 890" id="phone" />
+                </div>
+                <div class="personal-item">
+                    <label>LinkedIn / Portfolio</label>
+                    <input class="cv-field" type="text" placeholder="linkedin.com/in/alex" id="linkedin" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= EDUCATION (dynamic, multiple entries) ========= -->
+    <div class="section-wrapper">
+        <div class="section-title">
+            <i class="fas fa-graduation-cap"></i> Education
+        </div>
+        <div class="section-content">
+            <ul class="dynamic-list" id="educationList">
+                <li style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.8rem; margin-bottom: 0.8rem;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; width: 100%;">
+                        <div style="flex: 1 1 150px;">
+                            <label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">Degree / Diploma</label>
+                            <input class="cv-field" type="text" placeholder="B.Sc. Computer Science" id="eduDegree1" />
+                        </div>
+                        <div style="flex: 1 1 150px;">
+                            <label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">University / Institution</label>
+                            <input class="cv-field" type="text" placeholder="Stanford University" id="eduUni1" />
+                        </div>
+                        <div style="flex: 0 1 120px;">
+                            <label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">Year</label>
+                            <input class="cv-field" type="text" placeholder="2026" id="eduYear1" />
+                        </div>
+                        <button class="remove-btn" type="button" title="remove education" style="align-self:center;"><i class="fas fa-times"></i></button>
+                    </div>
+                </li>
+                <li style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.8rem; margin-bottom: 0.8rem;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; width: 100%;">
+                        <div style="flex: 1 1 150px;">
+                            <label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">Degree / Diploma</label>
+                            <input class="cv-field" type="text" placeholder="Diploma in IT" id="eduDegree2" />
+                        </div>
+                        <div style="flex: 1 1 150px;">
+                            <label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">University / Institution</label>
+                            <input class="cv-field" type="text" placeholder="Community College" id="eduUni2" />
+                        </div>
+                        <div style="flex: 0 1 120px;">
+                            <label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">Year</label>
+                            <input class="cv-field" type="text" placeholder="2022" id="eduYear2" />
+                        </div>
+                        <button class="remove-btn" type="button" title="remove education" style="align-self:center;"><i class="fas fa-times"></i></button>
+                    </div>
+                </li>
+            </ul>
+            <button class="add-btn" id="addEducationBtn"><i class="fas fa-plus"></i> Add education</button>
+        </div>
+    </div>
+
+    <!-- ========= SKILLS (optional) ========= -->
+    <div class="section-wrapper" id="skillsWrapper">
+        <div class="section-title">
+            <i class="fas fa-code"></i> Skills
+            <span class="optional-toggle" id="toggleSkills">
+                <i class="fas fa-eye-slash"></i>
+                <span class="toggle-status">show</span>
+            </span>
+        </div>
+        <div class="section-content" id="skillsContent">
+            <ul class="dynamic-list" id="skillList">
+                <li>
+                    <span style="color:#3b82f6; font-weight:700; font-size:1.2rem;">•</span>
+                    <input class="cv-field" type="text" placeholder="Python" id="skill1" />
+                    <button class="remove-btn" type="button" title="remove skill"><i class="fas fa-times"></i></button>
+                </li>
+                <li>
+                    <span style="color:#3b82f6; font-weight:700; font-size:1.2rem;">•</span>
+                    <input class="cv-field" type="text" placeholder="JavaScript" id="skill2" />
+                    <button class="remove-btn" type="button" title="remove skill"><i class="fas fa-times"></i></button>
+                </li>
+                <li>
+                    <span style="color:#3b82f6; font-weight:700; font-size:1.2rem;">•</span>
+                    <input class="cv-field" type="text" placeholder="React" id="skill3" />
+                    <button class="remove-btn" type="button" title="remove skill"><i class="fas fa-times"></i></button>
+                </li>
+            </ul>
+            <button class="add-btn" id="addSkillBtn"><i class="fas fa-plus"></i> Add skill</button>
+        </div>
+    </div>
+
+    <!-- ========= PROJECTS / INTERNSHIPS (optional) ========= -->
+    <div class="section-wrapper" id="internshipWrapper">
+        <div class="section-title">
+            <i class="fas fa-briefcase"></i> Projects & Internships
+            <span class="optional-toggle" id="toggleInternship">
+                <i class="fas fa-eye-slash"></i>
+                <span class="toggle-status">show</span>
+            </span>
+        </div>
+        <div class="section-content" id="internshipContent">
+            <div class="grid-2col">
+                <div class="personal-item full-width">
+                    <label>Internship (company / role) — optional</label>
+                    <input class="cv-field" type="text" placeholder="e.g. Software intern @ Tesla" id="internshipTitle" />
+                </div>
+                <div class="personal-item full-width">
+                    <label>Description for internship</label>
+                    <textarea class="cv-textarea" placeholder="Worked on autopilot data pipelines ..." id="internshipDesc" rows="2"></textarea>
+                </div>
+                <div class="personal-item full-width">
+                    <label>Mini project during study</label>
+                    <input class="cv-field" type="text" placeholder="e.g. E‑commerce platform (MERN)" id="miniProject" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= ACHIEVEMENTS (optional) ========= -->
+    <div class="section-wrapper" id="achievementWrapper">
+        <div class="section-title">
+            <i class="fas fa-trophy"></i> Achievements & Certifications
+            <span class="optional-toggle" id="toggleAchievements">
+                <i class="fas fa-eye-slash"></i>
+                <span class="toggle-status">show</span>
+            </span>
+        </div>
+        <div class="section-content" id="achievementContent">
+            <ul class="dynamic-list" id="achievementList">
+                <li>
+                    <span style="color:#3b82f6; font-weight:700; font-size:1.2rem;">•</span>
+                    <input class="cv-field" type="text" value="Dean's list for 4 semesters (2020/2022)" id="achievement1" />
+                    <button class="remove-btn" type="button" title="remove achievement"><i class="fas fa-times"></i></button>
+                </li>
+                <li>
+                    <span style="color:#3b82f6; font-weight:700; font-size:1.2rem;">•</span>
+                    <input class="cv-field" type="text" placeholder="e.g. AWS Certified Cloud Practitioner" id="achievement2" />
+                    <button class="remove-btn" type="button" title="remove achievement"><i class="fas fa-times"></i></button>
+                </li>
+            </ul>
+            <button class="add-btn" id="addAchievementBtn"><i class="fas fa-plus"></i> Add achievement</button>
+        </div>
+    </div>
+
+    <!-- ========= REFERENCES (optional) ========= -->
+    <div class="section-wrapper" id="referencesWrapper">
+        <div class="section-title">
+            <i class="fas fa-address-card"></i> References (optional)
+            <span class="optional-toggle" id="toggleReferences">
+                <i class="fas fa-eye-slash"></i>
+                <span class="toggle-status">show</span>
+            </span>
+        </div>
+        <div class="section-content" id="referencesContent">
+            <div class="ref-row">
+                <div class="personal-item">
+                    <label>Reference name</label>
+                    <input class="cv-field" type="text" placeholder="Prof. Jane Smith" id="refName" />
+                </div>
+                <div class="personal-item">
+                    <label>Contact</label>
+                    <input class="cv-field" type="text" placeholder="jane.smith@university.edu" id="refContact" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= ACTION BAR ========= -->
+    <div class="action-bar">
+        <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset fields</button>
+        <button class="btn btn-primary" id="printBtn"><i class="fas fa-file-pdf"></i> Print / PDF</button>
+    </div>
+
+</div>
+
+<script>
+    (function() {
+        // ----- PHOTO UPLOAD -----
+        const photoInput = document.getElementById('photoInput');
+        const photoPreview = document.getElementById('photoPreview');
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    photoPreview.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ----- AUTO-RESIZE TEXTAREAS with better height calculation -----
+        function autoResize(textarea) {
+            // Reset height to auto to get the correct scrollHeight
+            textarea.style.height = 'auto';
+            // Set the height to scrollHeight to show all content
+            textarea.style.height = Math.max(textarea.scrollHeight, 64) + 'px';
+        }
+
+        // Full name textarea
+        const fullNameTextarea = document.getElementById('fullName');
+        fullNameTextarea.addEventListener('input', function() {
+            autoResize(this);
+        });
+
+        // Internship description textarea
+        const internshipDesc = document.getElementById('internshipDesc');
+        internshipDesc.addEventListener('input', function() {
+            autoResize(this);
+        });
+
+        // Initial resize with delay to ensure proper rendering
+        setTimeout(function() {
+            autoResize(fullNameTextarea);
+            autoResize(internshipDesc);
+        }, 150);
+
+        // Also resize on window load
+        window.addEventListener('load', function() {
+            autoResize(fullNameTextarea);
+            autoResize(internshipDesc);
+        });
+
+        // ----- DYNAMIC LIST helper (for skills, achievements) -----
+        function addItemToList(listId, placeholderText, defaultValue = '') {
+            const list = document.getElementById(listId);
+            if (!list) return;
+            const li = document.createElement('li');
+            const bullet = document.createElement('span');
+            bullet.style.cssText = 'color:#3b82f6; font-weight:700; font-size:1.2rem;';
+            bullet.textContent = '•';
+            const input = document.createElement('input');
+            input.className = 'cv-field';
+            input.type = 'text';
+            input.placeholder = placeholderText;
+            if (defaultValue) input.value = defaultValue;
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn';
+            removeBtn.type = 'button';
+            removeBtn.title = 'remove';
+            removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            removeBtn.addEventListener('click', function() {
+                if (list.children.length > 1) {
+                    li.remove();
+                } else {
+                    alert('Keep at least one item.');
+                }
+            });
+            li.appendChild(bullet);
+            li.appendChild(input);
+            li.appendChild(removeBtn);
+            list.appendChild(li);
+        }
+
+        // ----- EDUCATION: add new entry (with degree, uni, year) -----
+        function addEducationEntry() {
+            const list = document.getElementById('educationList');
+            if (!list) return;
+            const li = document.createElement('li');
+            li.style.cssText = 'display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.8rem; margin-bottom: 0.8rem;';
+            const div = document.createElement('div');
+            div.style.cssText = 'display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; width: 100%;';
+
+            const degreeDiv = document.createElement('div');
+            degreeDiv.style.flex = '1 1 150px';
+            degreeDiv.innerHTML = `<label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">Degree / Diploma</label>
+                                   <input class="cv-field" type="text" placeholder="e.g. Diploma in IT" />`;
+            const uniDiv = document.createElement('div');
+            uniDiv.style.flex = '1 1 150px';
+            uniDiv.innerHTML = `<label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">University / Institution</label>
+                                <input class="cv-field" type="text" placeholder="e.g. Community College" />`;
+            const yearDiv = document.createElement('div');
+            yearDiv.style.flex = '0 1 120px';
+            yearDiv.innerHTML = `<label style="font-size:0.65rem; text-transform:uppercase; color:#64748b;">Year</label>
+                                 <input class="cv-field" type="text" placeholder="2022" />`;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn';
+            removeBtn.type = 'button';
+            removeBtn.title = 'remove education';
+            removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            removeBtn.style.alignSelf = 'center';
+            removeBtn.addEventListener('click', function() {
+                if (list.children.length > 1) {
+                    li.remove();
+                } else {
+                    alert('Keep at least one education entry.');
+                }
+            });
+
+            div.appendChild(degreeDiv);
+            div.appendChild(uniDiv);
+            div.appendChild(yearDiv);
+            div.appendChild(removeBtn);
+            li.appendChild(div);
+            list.appendChild(li);
+        }
+
+        // ----- attach remove events for existing items (skills, achievements) -----
+        function attachRemoveEvents(listId) {
+            const list = document.getElementById(listId);
+            if (!list) return;
+            const btns = list.querySelectorAll('.remove-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const li = this.closest('li');
+                    if (list.children.length > 1) {
+                        li.remove();
+                    } else {
+                        alert('Keep at least one item.');
+                    }
+                });
+            });
+        }
+        attachRemoveEvents('skillList');
+        attachRemoveEvents('achievementList');
+
+        // education remove events (existing)
+        document.querySelectorAll('#educationList .remove-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const list = document.getElementById('educationList');
+                const li = this.closest('li');
+                if (list.children.length > 1) {
+                    li.remove();
+                } else {
+                    alert('Keep at least one education entry.');
+                }
+            });
+        });
+
+        // ----- ADD buttons -----
+        document.getElementById('addSkillBtn').addEventListener('click', function() {
+            addItemToList('skillList', 'e.g. SQL');
+        });
+        document.getElementById('addAchievementBtn').addEventListener('click', function() {
+            addItemToList('achievementList', 'e.g. Google Analytics certified');
+        });
+        document.getElementById('addEducationBtn').addEventListener('click', addEducationEntry);
+
+        // ----- TOGGLE optional sections -----
+        function setupToggle(buttonId, wrapperId) {
+            const btn = document.getElementById(buttonId);
+            const wrapper = document.getElementById(wrapperId);
+            if (!btn || !wrapper) return;
+            const icon = btn.querySelector('i');
+            const statusSpan = btn.querySelector('.toggle-status');
+
+            function updateUI() {
+                const isVisible = !wrapper.classList.contains('collapsed');
+                if (isVisible) {
+                    icon.className = 'fas fa-eye-slash';
+                    statusSpan.textContent = 'show';
+                } else {
+                    icon.className = 'fas fa-eye';
+                    statusSpan.textContent = 'hide';
+                }
+            }
+
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                wrapper.classList.toggle('collapsed');
+                updateUI();
+            });
+            updateUI();
+        }
+
+        setupToggle('toggleSkills', 'skillsWrapper');
+        setupToggle('toggleInternship', 'internshipWrapper');
+        setupToggle('toggleAchievements', 'achievementWrapper');
+        setupToggle('toggleReferences', 'referencesWrapper');
+
+        // ----- RESET FIELDS -----
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            const inputs = document.querySelectorAll('.cv-field');
+            inputs.forEach(input => {
+                if (input.type === 'text' || input.type === 'email' || input.type === 'tel') {
+                    input.value = '';
+                }
+            });
+            // Reset textareas
+            document.getElementById('fullName').value = '';
+            document.getElementById('internshipDesc').value = '';
+            autoResize(document.getElementById('fullName'));
+            autoResize(document.getElementById('internshipDesc'));
+
+            // reset achievement1 default
+            const ach1 = document.getElementById('achievement1');
+            if (ach1) ach1.value = "Dean's list for 4 semesters (2020/2022)";
+
+            // reset skill list: keep first, clear rest
+            const skillList = document.getElementById('skillList');
+            if (skillList) {
+                while (skillList.children.length > 1) skillList.lastChild.remove();
+                const firstInput = skillList.querySelector('input');
+                if (firstInput) firstInput.value = '';
+            }
+            const achList = document.getElementById('achievementList');
+            if (achList) {
+                while (achList.children.length > 1) achList.lastChild.remove();
+                const firstInput = achList.querySelector('input');
+                if (firstInput) firstInput.value = "Dean's list for 4 semesters (2020/2022)";
+            }
+            // education: keep two default entries, reset values
+            const eduList = document.getElementById('educationList');
+            if (eduList) {
+                while (eduList.children.length > 2) eduList.lastChild.remove();
+                const inputs = eduList.querySelectorAll('input');
+                inputs.forEach(inp => inp.value = '');
+            }
+        });
+
+        // ----- PRINT / PDF -----
+        document.getElementById('printBtn').addEventListener('click', function() {
+            window.print();
+        });
+
+    })();
+</script>
+
+</body>
+</html>
